@@ -45,9 +45,16 @@ void VideoDevice::call(unsigned long op, void* p, const char* name) {
         throw Failure{name, errno};
 }
 static std::string code(u32 v) {
+    // V4L2 marks big-endian formats in bit 31, outside the four printable characters.
+    const bool big_endian = (v & (1U << 31)) != 0;
+    v &= ~(1U << 31);
     std::string s;
-    for (unsigned i = 0; i < 4; i++)
-        s += char((v >> (8 * i)) & 255);
+    for (unsigned i = 0; i < 4; i++) {
+        const auto c = (v >> (8 * i)) & 255;
+        s += (c >= 32 && c <= 126) ? char(c) : '?';
+    }
+    if (big_endian)
+        s += "-BE";
     return s;
 }
 template <size_t N> static std::string label(const __u8 (&s)[N]) {
