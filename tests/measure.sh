@@ -41,7 +41,7 @@ run() {
     shift 2
     date -u
     python3 - "$name" "$tool" run --device "$dev" --duration "$seconds" --out "$name" "$@" <<'PY'
-import os,resource,sys,time,subprocess
+import resource,sys,time,subprocess
 t=time.monotonic()
 subprocess.run(sys.argv[2:],check=True)
 wall=time.monotonic()-t

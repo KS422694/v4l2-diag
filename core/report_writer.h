@@ -3,5 +3,5 @@
 #include <filesystem>
 namespace diag {
 std::filesystem::path create_session(const std::string&);
-int write_report(const std::filesystem::path&,const CaptureConfig&,const CaptureSession&);
-}
+int write_report(const std::filesystem::path&, const CaptureConfig&, const CaptureSession&);
+} // namespace diag
