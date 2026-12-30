@@ -1,0 +1,11 @@
+/build*/
+/v4l2-runs/
+/cmake-build-*/
+*.log
+*.yuyv
+*.raw
+*.swp
+.vscode/
+.cache/
+compile_commands.json
+*.tar.gz
