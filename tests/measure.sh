@@ -43,11 +43,26 @@ run() {
     python3 - "$name" "$tool" run --device "$dev" --duration "$seconds" --out "$name" "$@" <<'PY'
 import resource,sys,time,subprocess
 t=time.monotonic()
-subprocess.run(sys.argv[2:],check=True)
+child=subprocess.Popen(sys.argv[2:])
+peak=0
+while child.poll() is None:
+    try:
+        with open(f"/proc/{child.pid}/status") as status:
+            for line in status:
+                if line.startswith("VmHWM:"):
+                    peak=max(peak,int(line.split()[1]))
+    except (FileNotFoundError, ProcessLookupError):
+        pass
+    try:
+        child.wait(timeout=0.05)
+    except subprocess.TimeoutExpired:
+        pass
+if child.returncode:
+    raise SystemExit(child.returncode)
 wall=time.monotonic()-t
 r=resource.getrusage(resource.RUSAGE_CHILDREN)
 with open("resources.csv","a") as f:
-    print(sys.argv[1],wall,r.ru_utime+r.ru_stime,r.ru_maxrss,sep=",",file=f)
+    print(sys.argv[1],wall,r.ru_utime+r.ru_stime,peak or "NA",sep=",",file=f)
 PY
 }
 run skip10 12 --mode skip --skip-every 10

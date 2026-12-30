@@ -54,7 +54,9 @@ FrameRecord Diagnostics::dequeue(const v4l2_buffer& b, Ns at) {
             f.seq_state = "jump";
             ++s.jumps;
         }
-        if (d != 1)
+        // Every gap is already represented in frames.csv. Index the first one
+        // in events.csv without exhausting the smaller event table under load.
+        if (d == 0 || d > max_step || (d >= 2 && s.missing == d - 1))
             event({at, f.number, "sequence", "DQBUF", f.seq_state, 0, f.gap});
     }
     prev = b.sequence;

@@ -37,6 +37,15 @@ int main() {
     feed(20001, 10, 0);
     CHECK(d.s.repeats == 1 && d.s.missing == 10000 && d.s.jumps == 2 && d.s.invalid == 2);
     CHECK(std::strcmp(d.frames[8].seq_state, "continuous") == 0);
+    Diagnostics slow;
+    for (u32 i = 0; i < 2400; ++i) {
+        v4l2_buffer b{};
+        b.sequence = i + i / 2;
+        slow.save(slow.dequeue(b, i));
+    }
+    CHECK(!slow.incomplete() && slow.s.missing == 1199 && slow.frames.size() == 2400);
+    CHECK(slow.events.size() == 1 && slow.events[0].frame == 3 && slow.frames.back().gap == 0);
+    CHECK(slow.frames[2398].gap == 1);
     CHECK(!distribution({}).n);
     auto q = distribution({4, 2, 3, 1});
     CHECK(q.median == 2 && q.p95 == 4 && q.p99 == 4 && q.maximum == 4);
