@@ -6,6 +6,17 @@
 
 [两分钟演示](docs/demo.md) · [采集与清理路径](docs/design.md) · [实测数据与验收](docs/validation.md) · [上游参考](THIRD_PARTY.md)
 
+### 复现实例
+
+VMware Ubuntu 的 vivid 虚拟设备协商为 640×480、30 fps，4 块缓冲。基线与延迟组各运行 3 次，每次 120 秒。
+
+| 工况 | 平均出队帧率 | 三轮成功归还 | 三轮观测缺号 |
+|---|---:|---:|---:|
+| 快速归还 | 30.00 fps | 10,800 | 0 |
+| 每帧额外持有 50 ms | 19.82 fps | 7,137 | 3,652 |
+
+另一次主动跳过实验中，360 个有效帧跳过了 36 次亮度检查，全部成功归还，序号仍连续。可在仓库根目录运行 `python3 tests/verify.py docs/results`，无需摄像头即可用附带的 11 组会话复核。
+
 ## 构建
 
 需要 Linux、CMake ≥ 3.16、支持 C++17 和 std::filesystem 的编译器，以及 Linux UAPI 头文件。Ubuntu 可用 `build-essential cmake linux-libc-dev`。采集程序直接访问内核接口，无 Qt、OpenCV 或 libv4l 依赖。可选的实验脚本用 Bash、Python 3 标准库与 tar。

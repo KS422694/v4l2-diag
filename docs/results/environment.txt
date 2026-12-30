@@ -1,0 +1,90 @@
+7.0.0-44-generic x86_64
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+cmake version 3.28.3
+4
+device=/dev/video0 driver=vivid card=vivid bus=platform:vivid-000 caps=0x5230001
+  YUYV YUYV 4:2:2
+  UYVY UYVY 4:2:2
+  YVYU YVYU 4:2:2
+  VYUY VYUY 4:2:2
+  422P Planar YUV 4:2:2
+  YU12 Planar YUV 4:2:0
+  YV12 Planar YVU 4:2:0
+  NV12 Y/UV 4:2:0
+  NV21 Y/VU 4:2:0
+  NV16 Y/UV 4:2:2
+  NV61 Y/VU 4:2:2
+  NV24 Y/UV 4:4:4
+  NV42 Y/VU 4:4:4
+  YUVO 16-bit A/XYUV 1-5-5-5
+  YUVP 16-bit YUV 5-6-5
+  Y444 16-bit A/XYUV 4-4-4-4
+  YUV4 32-bit A/XYUV 8-8-8-8
+  AYUV 32-bit AYUV 8-8-8-8
+  XYUV 32-bit XYUV 8-8-8-8
+  VUYA 32-bit VUYA 8-8-8-8
+  VUYX 32-bit VUYX 8-8-8-8
+  YUVA 32-bit YUVA 8-8-8-8
+  YUVX 32-bit YUVX 8-8-8-8
+  GREY 8-bit Greyscale
+  Y10  10-bit Greyscale
+  Y12  12-bit Greyscale
+  Y16  16-bit Greyscale
+  Y16\xa0 16-bit Greyscale BE
+  RGB1 8-bit RGB 3-3-2
+  RGBP 16-bit RGB 5-6-5
+  RGBR 16-bit RGB 5-6-5 BE
+  R444 16-bit A/XRGB 4-4-4-4
+  XR12 16-bit XRGB 4-4-4-4
+  AR12 16-bit ARGB 4-4-4-4
+  RX12 16-bit RGBX 4-4-4-4
+  RA12 16-bit RGBA 4-4-4-4
+  XB12 16-bit XBGR 4-4-4-4
+  AB12 16-bit ABGR 4-4-4-4
+  BX12 16-bit BGRX 4-4-4-4
+  GA12 16-bit BGRA 4-4-4-4
+  RGBO 16-bit A/XRGB 1-5-5-5
+  XR15 16-bit XRGB 1-5-5-5
+  AR15 16-bit ARGB 1-5-5-5
+  RX15 16-bit RGBX 5-5-5-1
+  RA15 16-bit RGBA 5-5-5-1
+  XB15 16-bit XBGR 1-5-5-5
+  AB15 16-bit ABGR 1-5-5-5
+  BX15 16-bit BGRX 5-5-5-1
+  BA15 16-bit BGRA 5-5-5-1
+  RGBQ 16-bit A/XRGB 1-5-5-5 BE
+  XR1\xb5 16-bit XRGB 1-5-5-5 BE
+  AR1\xb5 16-bit ARGB 1-5-5-5 BE
+  RGB3 24-bit RGB 8-8-8
+  BGR3 24-bit BGR 8-8-8
+  BGRH 18-bit BGRX 6-6-6-14
+  RGB4 32-bit A/XRGB 8-8-8-8
+  BGR4 32-bit BGRA/X 8-8-8-8
+  BX24 32-bit XRGB 8-8-8-8
+  XR24 32-bit BGRX 8-8-8-8
+  BA24 32-bit ARGB 8-8-8-8
+  AR24 32-bit BGRA 8-8-8-8
+  XB24 32-bit RGBX 8-8-8-8
+  RX24 32-bit XBGR 8-8-8-8
+  AB24 32-bit RGBA 8-8-8-8
+  RA24 32-bit ABGR 8-8-8-8
+  BA81 8-bit Bayer BGBG/GRGR
+  GBRG 8-bit Bayer GBGB/RGRG
+  GRBG 8-bit Bayer GRGR/BGBG
+  RGGB 8-bit Bayer RGRG/GBGB
+  BG10 10-bit Bayer BGBG/GRGR
+  GB10 10-bit Bayer GBGB/RGRG
+  BA10 10-bit Bayer GRGR/BGBG
+  RG10 10-bit Bayer RGRG/GBGB
+  BG12 12-bit Bayer BGBG/GRGR
+  GB12 12-bit Bayer GBGB/RGRG
+  BA12 12-bit Bayer GRGR/BGBG
+  RG12 12-bit Bayer RGRG/GBGB
+  BYR2 16-bit Bayer BGBG/GRGR
+  GB16 16-bit Bayer GBGB/RGRG
+  GR16 16-bit Bayer GRGR/BGBG
+  RG16 16-bit Bayer RGRG/GBGB
+  HSV3 24-bit HSV 8-8-8
+  HSV4 32-bit XHSV 8-8-8-8
+single-plane streaming YUYV candidate=yes (MMAP and field checked on run)
